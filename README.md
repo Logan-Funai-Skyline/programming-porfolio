@@ -4,7 +4,7 @@ IMAGeE
 
 This is a full Flappy Bird clone with a more in-depth player selection screen, new power-ups, and a complete grading and stats system.
 
-[Link to Source Code](https://github.com/Logan-Funai-Skyline/programming-porfolio/blob/main/src/BFBT/BFBT.pde)
+[Link to Source Code](https://github.com/Logan-Funai-Skyline/programming-porfolio/blob/main/src/BFBT)
 
 ### Colaborative Project Here
 
