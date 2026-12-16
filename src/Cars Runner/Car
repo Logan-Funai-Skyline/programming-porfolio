@@ -1,0 +1,119 @@
+class Car {
+  // Member Variables
+  color c;
+  float x, y, speed;
+
+  // Constructor
+  Car(float x, float y ) {
+    c = color(random(255), random(255), random(255));
+    this.x = x;
+    this.y = y; //Sets up random colors and speeds
+    speed = random(-5, 5);
+  }
+
+  // Member Methods
+  void move() {
+    x = x + speed; //Creates the movement
+    if (x > width+40) {
+      x = -40;
+    } else if (x < -40) {
+      x = width+40;
+    }
+  }
+
+  void display() {
+    fill(c); //Car color
+    strokeWeight(3);
+    if (speed<=0) {
+      line(x-12, y+24, x+20, y+24);
+    } else {
+      line(x+12, y+24, x-20, y+24);
+    }
+    strokeWeight(1);
+    fill(90);
+    ellipse(x-10, y+20, 12, 12);
+    ellipse(x+10, y+20, 12, 12);
+    fill(120);
+    ellipse(x-10, y+20, 9, 9);
+    ellipse(x+10, y+20, 9, 9);
+
+    //The car body
+    fill(c);
+    beginShape();
+    vertex(x-20, y+17);
+    vertex(x-20, y+9);
+    vertex(x-18, y+8);
+    vertex(x-10, y);
+    vertex(x, y-2);
+    vertex(x+10, y);
+    vertex(x+18, y+8);
+    vertex(x+20, y+9);
+    vertex(x+20, y+17);
+    endShape(CLOSE);
+
+    //Windshield, headlights, exhaust, and back bumper starting positions
+    if (speed>=0) { //Code if going forward
+
+      //The windshield
+      fill(180, 215, 230);
+      beginShape();
+      vertex(x, y-2);
+      vertex(x+10, y);
+      vertex(x+20, y+9);
+      vertex(x+8, y+9);
+      endShape(CLOSE);
+
+      //Headlights
+      fill(192, 192, 192);
+      rect(x+12, y+12, 8, 4);
+      fill(255, 255, 0, 120);
+      strokeWeight(0);
+      arc(x+16, y+15, 50, 50, PI+HALF_PI+QUARTER_PI, TWO_PI);
+      fill(255, 255, 0, 160);
+      ellipse(x+22, y+12, 10, 10);
+
+      //Back bumper
+      fill(195, 195, 195);
+      strokeWeight(1);
+      rect(x-18, y+13, 12, 4);
+
+      //Smoke Exhaust
+      fill(215);
+      ellipse(x-28, y+14, 8, 8);
+      ellipse(x-36, y+12, 6, 6);
+      ellipse(x-30, y+7, 6, 6);
+      ellipse(x-42, y+14, 4, 4);
+    } else { //Left Moving Cars
+
+      //The windshield
+      fill(180, 215, 230);
+      beginShape();
+      vertex(x, y-2);
+      vertex(x-10, y);
+      vertex(x-20, y+9);
+      vertex(x-8, y+9);
+      endShape(CLOSE);
+
+      //Headlights
+      fill(192, 192, 192);
+      rect(x-20, y+12, 8, 4);
+      fill(255, 255, 0, 120);
+      strokeWeight(0);
+      arc(x-16, y+15, 50, 50, HALF_PI+QUARTER_PI*1.5, PI+QUARTER_PI);
+      fill(255, 255, 0, 160);
+      ellipse(x-22, y+12, 10, 10);
+
+      //Back bumper
+      fill(195, 195, 195);
+      strokeWeight(1);
+      rect(x+6, y+13, 12, 4);
+
+      //Smoke Exhaust
+      fill(215);
+      ellipse(x+28, y+14, 8, 8);
+      ellipse(x+36, y+12, 6, 6);
+      ellipse(x+30, y+7, 6, 6);
+      ellipse(x+42, y+14, 4, 4);
+    }
+  }
+}
