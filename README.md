@@ -2,6 +2,8 @@
 
 IMAGeE
 
+This is a full Flappy Bird clone with a more in-depth player selection screen, new power-ups, and a complete grading and stats system.
+
 ### Full Project Here
 
 https://github.com/9670889-sys/B.F.B.T
